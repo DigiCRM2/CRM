@@ -1282,11 +1282,11 @@ export const InboxView: React.FC<InboxViewProps> = ({
         className={`${mobileStage === "list" ? "flex" : "hidden"} lg:flex w-full lg:w-80 border-r border-slate-200/90 bg-white flex-col shrink-0 shadow-sm z-10`}
       >
         <div className="p-2.5 border-b border-slate-200/80 bg-gradient-to-b from-slate-50 to-slate-100/60">
-          <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+          <div className="grid grid-cols-2 gap-2 text-sm">
             {/* TODOS */}
             <button
               onClick={() => setChannelFilter("all")}
-              className={`px-2.5 py-1.5 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
+              className={`min-h-11 px-3 py-2 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
                 channelFilter === "all"
                   ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                   : "bg-white text-slate-600 border-slate-200/80 hover:bg-slate-100"
@@ -1310,7 +1310,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
             {/* WHATSAPP */}
             <button
               onClick={() => setChannelFilter("whatsapp")}
-              className={`px-2.5 py-1.5 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
+              className={`min-h-11 px-3 py-2 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
                 channelFilter === "whatsapp"
                   ? "bg-emerald-600 text-white border-emerald-600 shadow-xs shadow-emerald-700/15"
                   : "bg-white text-emerald-700 border-emerald-200/80 hover:bg-emerald-50/70"
@@ -1334,7 +1334,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
             {/* INSTAGRAM */}
             <button
               onClick={() => setChannelFilter("instagram")}
-              className={`px-2.5 py-1.5 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
+              className={`min-h-11 px-3 py-2 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
                 channelFilter === "instagram"
                   ? "bg-pink-600 text-white border-pink-600 shadow-xs shadow-pink-700/15"
                   : "bg-white text-pink-700 border-pink-200/80 hover:bg-pink-50/70"
@@ -1358,7 +1358,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
             {/* FACEBOOK */}
             <button
               onClick={() => setChannelFilter("messenger")}
-              className={`px-2.5 py-1.5 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
+              className={`min-h-11 px-3 py-2 rounded-xl font-bold flex items-center justify-between cursor-pointer transition-all border ${
                 channelFilter === "messenger"
                   ? "bg-blue-600 text-white border-blue-600 shadow-xs shadow-blue-700/15"
                   : "bg-white text-blue-700 border-blue-200/80 hover:bg-blue-50/70"
@@ -1500,7 +1500,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
         {activeConv && contact ? (
           <>
             {/* Active Chat Header */}
-            <div className="px-3 md:px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between gap-2 shadow-2xs">
+            <div className="min-h-16 px-3 sm:px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-2 md:gap-3 min-w-0">
                 <button
                   onClick={() => {
@@ -1509,7 +1509,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                     router.replace(`${pathname}?${params.toString()}`);
                     setMobileStage("list");
                   }}
-                  className="lg:hidden p-1.5 -ml-1 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer shrink-0"
+                  className="lg:hidden min-h-11 min-w-11 flex items-center justify-center -ml-1 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer shrink-0"
                   aria-label="Volver a conversaciones"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -2111,7 +2111,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                   }}
                   placeholder={`Escribe un mensaje (${channelDisplayName}) para ${contact.name}...`}
                   rows={2}
-                  className="flex-1 bg-transparent text-xs text-slate-800 focus:outline-none resize-none px-1 font-medium"
+                  className="min-h-11 flex-1 bg-transparent text-sm text-slate-800 focus:outline-none resize-none px-1 font-medium"
                 />
 
                 {/* Botón de Nota de Voz IA integrado directamente en el Composer */}
@@ -2121,7 +2121,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                   disabled={isVoiceNoteLoading || !inputText.trim()}
                   title="Convertir el texto escrito en Nota de Voz de WhatsApp"
                   aria-label="Enviar como nota de voz"
-                  className="p-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl transition-all disabled:opacity-40 cursor-pointer shrink-0 flex items-center gap-1 text-[11px] font-bold"
+                  className="min-h-11 min-w-11 p-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl transition-all disabled:opacity-40 cursor-pointer shrink-0 flex items-center gap-1 text-[11px] font-bold"
                 >
                   <Mic
                     className={`w-4 h-4 ${
@@ -2140,7 +2140,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                   onClick={handleSend}
                   disabled={!inputText.trim()}
                   aria-label="Enviar mensaje"
-                  className="p-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all disabled:opacity-40 cursor-pointer shadow-md shadow-emerald-700/20 active:scale-95 shrink-0 flex items-center justify-center"
+                  className="min-h-11 min-w-11 p-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition-all disabled:opacity-40 cursor-pointer shadow-md shadow-emerald-700/20 active:scale-95 shrink-0 flex items-center justify-center"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -2160,7 +2160,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
       {/* COLUMN 3: Right Sidepanel (XIO Extension & Contact CRM Info) */}
       {contact && (showExtensionPanel || mobileStage === "info") && (
         <div
-          className={`${mobileStage === "info" ? "flex" : "hidden"} ${showExtensionPanel ? "lg:flex" : "lg:hidden"} w-full lg:w-80 bg-white border-l border-slate-200 flex-col shrink-0 overflow-y-auto shadow-sm`}
+          className={`${mobileStage === "info" ? "flex" : "hidden"} ${showExtensionPanel ? "lg:flex" : "lg:hidden"} min-h-0 w-full lg:w-80 bg-white border-l border-slate-200 flex-col shrink-0 overflow-y-auto pb-[env(safe-area-inset-bottom)] shadow-sm`}
         >
           <div className="p-4 border-b border-slate-200 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-2">
@@ -2253,7 +2253,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                   type="date"
                   value={calendarDate}
                   onChange={(e) => setCalendarDate(e.target.value)}
-                  className="w-full p-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-emerald-500/20"
+                  className="min-h-11 w-full p-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
               <div>
@@ -2264,7 +2264,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                   type="time"
                   value={calendarTime}
                   onChange={(e) => setCalendarTime(e.target.value)}
-                  className="w-full p-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-emerald-500/20"
+                  className="min-h-11 w-full p-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
             </div>
