@@ -283,8 +283,11 @@ export default function HomePage() {
     };
 
     checkUser();
+  }, []);
 
-    // Try fetching live data from MongoDB API endpoints
+  const currentUserId = (currentUser as any)?.id ?? (currentUser as any)?._id ?? (currentUser ? "auth" : null);
+  useEffect(() => {
+    if (!currentUserId) return;
     const fetchDbData = async () => {
       try {
         const [
@@ -416,7 +419,7 @@ export default function HomePage() {
       }
     };
     fetchDbData();
-  }, []);
+  }, [currentUserId]);
 
   useEffect(() => {
     if (!mounted || !authChecked) return;
