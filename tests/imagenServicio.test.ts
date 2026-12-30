@@ -17,6 +17,7 @@ vi.mock('@/lib/postgres', () => ({
 }));
 
 import { GET } from '@/app/api/imagen-servicio/route';
+import { proxy } from '@/proxy';
 
 const pedir = (servicio: string) =>
   GET(new NextRequest(`http://localhost/api/imagen-servicio?servicio=${servicio}`));
@@ -37,5 +38,16 @@ describe('GET /api/imagen-servicio', () => {
     for (const servicio of ['web', 'marketing', 'otro', '__proto__', '']) {
       expect((await pedir(servicio)).status).toBe(404);
     }
+  });
+});
+
+describe('proxy', () => {
+  const pasar = (ruta: string, method = 'GET') =>
+    proxy(new NextRequest(`http://localhost${ruta}`, { method }));
+
+  it('deja leer las imagenes sin sesion, y nada mas', async () => {
+    expect((await pasar('/api/imagen-servicio?servicio=web')).status).toBe(200);
+    expect((await pasar('/api/imagen-servicio', 'POST')).status).toBe(401);
+    expect((await pasar('/api/preset-images')).status).toBe(401);
   });
 });
