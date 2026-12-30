@@ -82,6 +82,12 @@ export async function proxy(req: NextRequest) {
     return applyCorsHeaders(NextResponse.next(), allowOrigin);
   }
 
+  // Imagenes para el bot de redes: Instagram y Facebook las descargan sin
+  // sesion. Solo lectura, y la ruta limita cuales entrega.
+  if (pathname === "/api/imagen-servicio" && req.method === "GET") {
+    return applyCorsHeaders(NextResponse.next(), allowOrigin);
+  }
+
   const isLoginRequest = pathname === "/api/auth/user" && req.method === "POST";
 
   if (!isLoginRequest) {
